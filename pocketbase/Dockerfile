@@ -1,6 +1,6 @@
 # TriSync's account server: PocketBase with the userdata schema (pb_migrations/).
 # Data lives on the Fly volume mounted at /pb/pb_data (see fly.toml).
-FROM alpine:3.20
+FROM alpine:3.24
 
 ARG PB_VERSION=0.40.6
 ARG PB_SHA256=0e1f609158ed945f809f8a02ae012aa0427129c66ebb63c1aee76f2c0309373f
