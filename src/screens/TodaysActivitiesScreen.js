@@ -151,12 +151,8 @@ export default function TodaysActivitiesScreen({ navigation }) {
       style={{ flex: 1, backgroundColor: t.bg }}
       contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 40 }}
     >
-      {/* With a plan, the summary readouts show today's date, so only the Calendar button stays */}
-      {planRange ? (
-        <XStack justifyContent="flex-end">
-          <Pill label="Calendar" icon="calendar-outline" onPress={() => openDay(today)} />
-        </XStack>
-      ) : (
+      {/* With a plan, the summary readouts show today's date (and the Calendar tab is below) */}
+      {!planRange && (
         <XStack alignItems="flex-end" justifyContent="space-between" gap="$2">
           <YStack gap="$0.5" flexShrink={1}>
             <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">

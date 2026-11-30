@@ -81,14 +81,34 @@ const glass = {
     planRing: 'rgba(24,24,27,0.18)',
     cardShadow: { backdropFilter: 'blur(18px)' },
   },
+  // Mid-tone gradients: smoky panels dark enough for light text on a mid-grey-blue backdrop
+  mid: {
+    header: 'transparent',
+    tabBar: 'rgba(14,16,22,0.42)',
+    surface: 'rgba(14,16,22,0.42)',
+    surfaceRaised: 'rgba(255,255,255,0.10)',
+    border: 'rgba(255,255,255,0.18)',
+    planRing: 'rgba(255,255,255,0.30)',
+    cardShadow: { backdropFilter: 'blur(18px)' },
+  },
 }
 
-// Discord-style gradient presets; `base` picks the dark or light palette underneath
+// Mid-tone gradients use the dark palette, with greys and a blue light enough to read
+// on a backdrop that is neither dark nor light
+const midText = { subtle: '#c3c7d0', disabled: 'rgba(255,255,255,0.28)', primary: '#7cc0ff', secondary: '#7cc0ff' }
+
+// Discord-style gradient presets; `base` picks the palette underneath: 'dark', 'mid'
+// (between dark and light) or 'light'
 export const GRADIENTS = [
   { id: 'aurora', name: 'Aurora', base: 'dark', colors: ['#0f3b2c', '#13213f', '#2a1745'] },
   { id: 'ember', name: 'Ember', base: 'dark', colors: ['#4a1626', '#2a1530', '#121018'] },
   { id: 'midnight', name: 'Midnight', base: 'dark', colors: ['#101935', '#1f1446', '#0d0d1a'] },
   { id: 'lagoon', name: 'Lagoon', base: 'dark', colors: ['#063f47', '#0d2238', '#0a1420'] },
+  { id: 'dusk', name: 'Dusk', base: 'mid', colors: ['#4d5b7c', '#6b5f8a', '#7a6670'] },
+  { id: 'slate', name: 'Slate', base: 'mid', colors: ['#45525e', '#5d6b78', '#4a5566'] },
+  { id: 'sage', name: 'Sage', base: 'mid', colors: ['#4f6b5e', '#5b7270', '#46596a'] },
+  { id: 'harbor', name: 'Harbor', base: 'mid', colors: ['#3c6273', '#4f6488', '#5a5c7e'] },
+  { id: 'plum', name: 'Plum', base: 'mid', colors: ['#614a6e', '#6e5876', '#4d5674'] },
   { id: 'mint', name: 'Mint', base: 'light', colors: ['#d4f5e4', '#cfe8f7'] },
   { id: 'peach', name: 'Peach', base: 'light', colors: ['#fde7c8', '#f9cfd8'] },
   { id: 'lavender', name: 'Lavender', base: 'light', colors: ['#e6dcfb', '#d3e4fb'] },
@@ -108,6 +128,7 @@ export function themeFor({ mode, gradientId }) {
   const base = preset.base === 'light' ? light : dark
   return {
     ...base,
+    ...(preset.base === 'mid' ? midText : null),
     ...glass[preset.base],
     name: `gradient-${preset.id}`,
     gradient: preset.colors,

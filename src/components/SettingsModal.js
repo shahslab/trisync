@@ -276,16 +276,22 @@ export default function SettingsModal({ visible, onClose }) {
               {appearance.mode === 'gradient' && (
                 <YStack gap="$2.5">
                   <SectionLabel>Gradient</SectionLabel>
-                  <XStack gap="$2" flexWrap="wrap" rowGap="$3">
-                    {gradients.map((gradient) => (
-                      <GradientSwatch
-                        key={gradient.id}
-                        gradient={gradient}
-                        selected={appearance.gradientId === gradient.id}
-                        onPress={() => setAppearance({ gradientId: gradient.id })}
-                      />
-                    ))}
-                  </XStack>
+                  {/* Grouped from darkest to lightest */}
+                  {[['dark', 'Dark'], ['mid', 'In between'], ['light', 'Light']].map(([base, label]) => (
+                    <YStack key={base} gap="$2">
+                      <Text style={{ fontFamily: FONT_REGULAR, fontSize: 12, color: t.subtle }}>{label}</Text>
+                      <XStack gap="$2" flexWrap="wrap" rowGap="$3">
+                        {gradients.filter((g) => g.base === base).map((gradient) => (
+                          <GradientSwatch
+                            key={gradient.id}
+                            gradient={gradient}
+                            selected={appearance.gradientId === gradient.id}
+                            onPress={() => setAppearance({ gradientId: gradient.id })}
+                          />
+                        ))}
+                      </XStack>
+                    </YStack>
+                  ))}
                   <Text style={{ fontFamily: FONT_REGULAR, fontSize: 12.5, lineHeight: 18, color: t.subtle }}>
                     Your Strava graphic keeps its dark look whatever theme you pick.
                   </Text>
