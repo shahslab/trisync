@@ -207,15 +207,22 @@ export default function TodaysActivitiesScreen({ navigation }) {
       style={{ flex: 1, backgroundColor: t.bg }}
       contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 40 }}
     >
-      <XStack alignItems="flex-end" justifyContent="space-between" gap="$2">
-        <YStack gap="$0.5" flexShrink={1}>
-          <Paragraph style={{ fontFamily: FONT_BOLD }} fontSize={11} letterSpacing={2} color={t.subtle} textTransform="uppercase">
-            Today
-          </Paragraph>
-          <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 24, color: t.text }}>{formatLongDate(today)}</Text>
-        </YStack>
-        {!!planRange && <Pill label="Calendar" icon="calendar-outline" onPress={() => openDay(today)} />}
-      </XStack>
+      {/* Split's plan summary already shows today's date, so it only keeps the Calendar button */}
+      {t.variant === 'split' && planRange ? (
+        <XStack justifyContent="flex-end">
+          <Pill label="Calendar" icon="calendar-outline" onPress={() => openDay(today)} />
+        </XStack>
+      ) : (
+        <XStack alignItems="flex-end" justifyContent="space-between" gap="$2">
+          <YStack gap="$0.5" flexShrink={1}>
+            <Paragraph style={{ fontFamily: FONT_BOLD }} fontSize={11} letterSpacing={2} color={t.subtle} textTransform="uppercase">
+              Today
+            </Paragraph>
+            <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 24, color: t.text }}>{formatLongDate(today)}</Text>
+          </YStack>
+          {!!planRange && <Pill label="Calendar" icon="calendar-outline" onPress={() => openDay(today)} />}
+        </XStack>
+      )}
 
       {!planRange ? (
         <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" style={t.cardShadow}>
