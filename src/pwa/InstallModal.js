@@ -98,7 +98,7 @@ export default function InstallModal({ visible, onClose }) {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={close}>
       <Pressable style={{ flex: 1, backgroundColor: t.overlay, alignItems: 'center', justifyContent: 'center', padding: 16 }} onPress={close}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 420 }}>
-          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={20} p="$5" gap="$4">
+          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$5" gap="$4">
             <XStack justifyContent="space-between" alignItems="center" width="100%">
               <Text style={{ fontFamily: FONT_BOLD, fontSize: 18, color: t.text }}>Install TriSync</Text>
               <Pressable onPress={close} hitSlop={10} accessibilityLabel="Close install instructions">
@@ -121,7 +121,7 @@ export default function InstallModal({ visible, onClose }) {
               <YStack gap="$2">
                 <Pressable
                   onPress={copyLink}
-                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 11, borderRadius: 999, backgroundColor: t.primary }}
+                  style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 11, borderRadius: t.radius.pill, backgroundColor: t.primary }}
                 >
                   <Ionicons name={copied === true ? 'checkmark' : 'copy-outline'} size={17} color={t.onAccent} />
                   <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 14, color: t.onAccent }}>

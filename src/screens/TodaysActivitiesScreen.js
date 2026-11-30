@@ -11,8 +11,8 @@ import StravaSuggestions from '../strava/StravaSuggestions'
 import { WeeklyVolume } from '../training/TrainingVolume'
 import RaceWeekCard from '../training/RaceWeekCard'
 import {
-  formatLongDate, mondayOf, subtractDays, dayStatus, shortWeekday, planWeekOf,
-  FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_EXTRABOLD,
+  formatLongDate, mondayOf, subtractDays, dayStatus, shortWeekday, planWeekOf, daysBetween,
+  FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_EXTRABOLD, FONT_MONO,
 } from '../training/trainingUtils'
 import { useTheme } from '../theme/ThemeContext'
 
@@ -39,6 +39,43 @@ function WeekStrip({ onOpenDay }) {
   const days = inPlan
     ? planWeekDates(today)
     : Array.from({ length: 7 }, (_, i) => subtractDays(mondayOf(today), -i))
+
+  if (t.variant === 'split') {
+    return (
+      <XStack gap={4}>
+        {days.map((day) => {
+          const status = dayStatus(workouts.filter((w) => w.date === day), today)
+          const isToday = day === today
+          const isRace = planRange?.raceDate === day
+          const bar = isRace ? t.race : isToday ? t.primary : status ? t.status[status] : 'transparent'
+          return (
+            <Pressable
+              key={day}
+              onPress={() => onOpenDay(day)}
+              accessibilityRole="button"
+              accessibilityLabel={`${formatLongDate(day)}${status ? `, ${status}` : ''}`}
+              style={({ pressed }) => ({
+                flex: 1,
+                height: 58,
+                borderRadius: t.radius.inner,
+                borderWidth: 1,
+                borderColor: isToday ? t.primary : t.border,
+                backgroundColor: t.surfaceRaised,
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 3,
+                opacity: pressed ? 0.7 : 1,
+              })}
+            >
+              <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 10, color: t.subtle }}>{shortWeekday(day).slice(0, 1)}</Text>
+              <Text style={{ fontFamily: FONT_MONO, fontSize: 14, color: t.text }}>{day.slice(8)}</Text>
+              <YStack width="70%" height={3} borderRadius={2} backgroundColor={bar} />
+            </Pressable>
+          )
+        })}
+      </XStack>
+    )
+  }
 
   return (
     <YStack gap="$2">
@@ -84,6 +121,33 @@ function WeekStrip({ onOpenDay }) {
   )
 }
 
+// Split's plan summary: three readouts side by side, like a bike computer's data fields
+function PlanSummary() {
+  const t = useTheme()
+  const { today, planRange } = useTraining()
+  const daysToRace = daysBetween(today, planRange.raceDate)
+  const inPlan = today >= planRange.start && today <= planRange.raceDate
+  const pad = (n) => String(n).padStart(2, '0')
+  const fields = [
+    { label: 'Today', value: `${shortWeekday(today).toUpperCase()} ${Number(today.slice(8))}` },
+    { label: 'Week', value: inPlan ? pad(planWeekOf(planRange.start, today)) : '--', suffix: `/${pad(planRange.weeks)}` },
+    { label: 'Race in', value: daysToRace > 0 ? `${daysToRace}d` : daysToRace === 0 ? 'Today' : 'Done', accent: true },
+  ]
+  return (
+    <XStack gap={1} backgroundColor={t.border} borderWidth={1} borderColor={t.border} borderRadius={t.radius.inner} overflow="hidden">
+      {fields.map((f) => (
+        <YStack key={f.label} flex={1} backgroundColor={t.surfaceRaised} padding={12} gap={4}>
+          <Text style={{ fontFamily: FONT_REGULAR, fontSize: 11, color: t.subtle }}>{f.label}</Text>
+          <Text style={{ fontFamily: FONT_MONO, fontSize: 19, color: f.accent ? t.primary : t.text }}>
+            {f.value}
+            {!!f.suffix && <Text style={{ color: t.subtle }}>{f.suffix}</Text>}
+          </Text>
+        </YStack>
+      ))}
+    </XStack>
+  )
+}
+
 // Workouts from the past week that were never marked done or partial
 function CatchUp({ onUpdate, onDelete }) {
   const t = useTheme()
@@ -101,7 +165,7 @@ function CatchUp({ onUpdate, onDelete }) {
     : []
 
   return (
-    <Card backgroundColor={t.surface} borderColor={unlogged.length ? `${t.status.missed}66` : t.border} borderWidth={1} borderRadius={20} p="$4" gap="$3" style={t.cardShadow}>
+    <Card backgroundColor={t.surface} borderColor={unlogged.length ? `${t.status.missed}66` : t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" style={t.cardShadow}>
       <XStack alignItems="center" gap="$2.5">
         <Ionicons
           name={unlogged.length ? 'alert-circle-outline' : 'checkmark-circle-outline'}
@@ -154,7 +218,7 @@ export default function TodaysActivitiesScreen({ navigation }) {
       </XStack>
 
       {!planRange ? (
-        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$4" gap="$3" style={t.cardShadow}>
+        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" style={t.cardShadow}>
           <Text style={{ fontFamily: FONT_BOLD, fontSize: 16, color: t.text }}>No race plan yet</Text>
           <Paragraph style={{ fontFamily: FONT_REGULAR }} color={t.subtle} fontSize={13}>
             Pick your race and date, then start from one of the ready-made plans or build your own.
@@ -164,10 +228,11 @@ export default function TodaysActivitiesScreen({ navigation }) {
           </XStack>
         </Card>
       ) : (
-        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$4" gap="$4" style={t.cardShadow}>
+        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$4" style={t.cardShadow}>
+          {t.variant === 'split' && <PlanSummary />}
           <YStack gap="$1">
             <Text style={{ fontFamily: FONT_BOLD, fontSize: 17, color: t.text }}>{planRange.raceName || 'Race Plan'}</Text>
-            <PlanProgress />
+            <PlanProgress showHeadline={t.variant !== 'split'} />
           </YStack>
           <WeekStrip onOpenDay={openDay} />
           <WeeklyVolume />
@@ -183,7 +248,7 @@ export default function TodaysActivitiesScreen({ navigation }) {
       {!!planRange && <SyncAllBanner onOpenDay={openDay} />}
 
       {!!planRange && (
-        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$4" gap="$3" style={t.cardShadow}>
+        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" style={t.cardShadow}>
           <SectionLabel>Today's workouts</SectionLabel>
           {todaysWorkouts.length === 0 ? (
             <Paragraph style={{ fontFamily: FONT_REGULAR }} color={t.subtle} fontSize={13}>

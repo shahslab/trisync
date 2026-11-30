@@ -23,7 +23,7 @@ function Shell({ children }) {
             maxWidth={420}
             gap="$3.5"
             padding={24}
-            borderRadius={20}
+            borderRadius={t.radius.card}
             borderWidth={1}
             borderColor={t.border}
             backgroundColor={t.surfaceSolid}
@@ -168,7 +168,7 @@ export default function AuthScreen({ onSignedIn, notice }) {
         accessibilityRole="button"
         style={({ pressed }) => ({
           backgroundColor: t.primary,
-          borderRadius: 999,
+          borderRadius: t.radius.pill,
           paddingVertical: 13,
           alignItems: 'center',
           opacity: busy ? 0.6 : pressed ? 0.85 : 1,

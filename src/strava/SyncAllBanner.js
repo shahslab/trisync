@@ -109,7 +109,7 @@ export default function SyncAllBanner({ onOpenDay }) {
   }
 
   return (
-    <YStack borderWidth={1} borderColor={`${t.strava}66`} borderRadius={16} backgroundColor={t.surface} p="$3" gap="$2" style={t.cardShadow}>
+    <YStack borderWidth={1} borderColor={`${t.strava}66`} borderRadius={t.radius.inner} backgroundColor={t.surface} p="$3" gap="$2" style={t.cardShadow}>
       <XStack alignItems="center" gap="$2">
         <Ionicons name="cloud-upload-outline" size={16} color={t.strava} />
         <Text style={{ fontFamily: FONT_BOLD, fontSize: 14, color: t.text }}>Strava</Text>

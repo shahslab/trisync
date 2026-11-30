@@ -22,7 +22,7 @@ export default function ReportBugModal({ visible, onClose }) {
   }
 
   const button = (primary) => ({
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 11, borderRadius: 999,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 11, borderRadius: t.radius.pill,
     backgroundColor: primary ? t.primary : 'transparent', borderWidth: 1, borderColor: primary ? t.primary : t.border,
   })
 
@@ -30,7 +30,7 @@ export default function ReportBugModal({ visible, onClose }) {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={{ flex: 1, backgroundColor: t.overlay, alignItems: 'center', justifyContent: 'center', padding: 16 }} onPress={onClose}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 420 }}>
-          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={20} p="$5" gap="$4">
+          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$5" gap="$4">
             <XStack justifyContent="space-between" alignItems="center" width="100%">
               <Text style={{ fontFamily: FONT_BOLD, fontSize: 18, color: t.text }}>Report a Bug</Text>
               <Pressable onPress={onClose} hitSlop={10} accessibilityLabel="Close bug report">

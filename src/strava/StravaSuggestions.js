@@ -74,7 +74,7 @@ export default function StravaSuggestions() {
   }
 
   return (
-    <YStack borderWidth={1} borderColor={`${t.strava}66`} borderRadius={16} backgroundColor={t.surface} p="$3" gap="$3" style={t.cardShadow}>
+    <YStack borderWidth={1} borderColor={`${t.strava}66`} borderRadius={t.radius.inner} backgroundColor={t.surface} p="$3" gap="$3" style={t.cardShadow}>
       {pairs.map((pair) => (
         <YStack key={pair.activity.id} gap="$2">
           <XStack alignItems="center" gap="$2">

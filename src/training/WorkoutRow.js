@@ -37,7 +37,7 @@ export function Pill({ label, active, color, onPress, variant = 'default', icon 
         backgroundColor: bg,
         borderColor,
         borderWidth: 1,
-        borderRadius: 999,
+        borderRadius: t.radius.pill,
         paddingVertical: 9,
         paddingHorizontal: 15,
         opacity: pressed ? 0.85 : 1,
@@ -70,8 +70,9 @@ function TypeIcon({ type, color }) {
 
 // A small coloured label, e.g. "Missed" or the Strava badge
 function Chip({ label, color, icon }) {
+  const t = useTheme()
   return (
-    <XStack alignItems="center" gap={4} borderRadius={999} borderWidth={1} borderColor={`${color}66`} backgroundColor={`${color}1a`} px={8} py={2}>
+    <XStack alignItems="center" gap={4} borderRadius={t.radius.pill} borderWidth={1} borderColor={`${color}66`} backgroundColor={`${color}1a`} px={8} py={2}>
       {!!icon && <Ionicons name={icon} size={11} color={color} />}
       <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 11, color }}>{label}</Text>
     </XStack>
@@ -461,7 +462,7 @@ export const WorkoutRow = forwardRef(function WorkoutRow({ workout, today, onUpd
 
   const frame = embedded
     ? {}
-    : { borderWidth: 1, borderColor: t.border, borderRadius: 16, backgroundColor: t.surface, p: '$3' }
+    : { borderWidth: 1, borderColor: t.border, borderRadius: t.radius.inner, backgroundColor: t.surface, p: '$3' }
 
   if (isEditing) {
     return (
@@ -551,7 +552,9 @@ export const WorkoutRow = forwardRef(function WorkoutRow({ workout, today, onUpd
         <BrickSportPicker value={null} onChange={setBrickSport} color={t.secondary} />
       )}
 
-      {!isRest && canLog && (
+      {!isRest && canLog && (t.variant === 'split' ? (
+        <SegmentedStatus status={workout.status} onToggle={toggleStatus} onUndo={() => logStatus('pending')} />
+      ) : (
         <XStack gap="$2" alignItems="center" flexWrap="wrap">
           <Pill label="Done" icon="checkmark" active={workout.status === 'done'} color={t.status.done} onPress={() => toggleStatus('done')} />
           <Pill label="Partial" icon="contrast-outline" active={workout.status === 'partial'} color={t.status.partial} onPress={() => toggleStatus('partial')} />
@@ -561,7 +564,7 @@ export const WorkoutRow = forwardRef(function WorkoutRow({ workout, today, onUpd
             <Pill label="Undo" icon="arrow-undo-outline" onPress={() => logStatus('pending')} />
           )}
         </XStack>
-      )}
+      ))}
       {!isRest && !canLog && (
         workout.status !== 'pending' ? (
           // Logged ahead of its day by mistake (before future days were locked): let it be undone
@@ -608,6 +611,44 @@ export const WorkoutRow = forwardRef(function WorkoutRow({ workout, today, onUpd
   )
 })
 
+// The Split theme's status buttons: one bar of equal segments, the chosen one filled
+function SegmentedStatus({ status, onToggle, onUndo }) {
+  const t = useTheme()
+  const segments = [
+    { id: 'done', label: 'Done' },
+    { id: 'partial', label: 'Partial' },
+    { id: 'skipped', label: 'Skip' },
+    ...(status !== 'pending' ? [{ id: 'undo', label: 'Undo' }] : []),
+  ]
+  return (
+    <XStack gap={1} backgroundColor={t.border} borderWidth={1} borderColor={t.border} borderRadius={t.radius.inner} overflow="hidden">
+      {segments.map((s) => {
+        const active = s.id === status
+        return (
+          <Pressable
+            key={s.id}
+            onPress={() => (s.id === 'undo' ? onUndo() : onToggle(s.id))}
+            accessibilityRole="button"
+            accessibilityState={s.id === 'undo' ? undefined : { selected: active }}
+            style={({ pressed }) => ({
+              flex: 1,
+              height: 40,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: active ? t.status[s.id] : t.surfaceRaised,
+              opacity: pressed ? 0.8 : 1,
+            })}
+          >
+            <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 13, color: active ? t.onAccent : s.id === 'undo' ? t.subtle : t.text }}>
+              {s.label}
+            </Text>
+          </Pressable>
+        )
+      })}
+    </XStack>
+  )
+}
+
 const STATUS_WORD = { done: 'done', partial: 'partial', skipped: 'skipped' }
 
 // A brick's legs (Brick workouts on the same day) in one card, with a button to log both
@@ -635,7 +676,7 @@ function BrickCard({ legs, today, onUpdate, onDelete, showDate }) {
   const allDone = legs.every((w) => w.status === 'done')
 
   return (
-    <YStack borderWidth={1} borderColor={t.border} borderRadius={16} backgroundColor={t.surface} p="$3" gap="$3">
+    <YStack borderWidth={1} borderColor={t.border} borderRadius={t.radius.inner} backgroundColor={t.surface} p="$3" gap="$3">
       <XStack alignItems="center" justifyContent="space-between" gap="$2" flexWrap="wrap">
         <XStack alignItems="center" gap="$2" flexShrink={1}>
           <Ionicons name="flash" size={16} color={headColor} />

@@ -228,7 +228,7 @@ function RaceDatePicker({ value, onChange, today, calendarTheme }) {
       </Pressable>
 
       {open && (
-        <YStack borderWidth={1} borderColor={t.border} borderRadius={16} p="$2" backgroundColor={t.surfaceSolid}>
+        <YStack borderWidth={1} borderColor={t.border} borderRadius={t.radius.inner} p="$2" backgroundColor={t.surfaceSolid}>
           <Calendar
             customHeader={HeaderWithWeekdays}
             current={iso || earliest}
@@ -262,7 +262,7 @@ function PlanSourceNote({ source }) {
   return (
     <YStack gap="$2">
       <Paragraph style={{ fontFamily: FONT_SEMIBOLD }} fontSize={11} letterSpacing={0.6} color={t.subtle} textTransform="uppercase">Plan</Paragraph>
-      <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={14} p="$3" gap="$1.5">
+      <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={t.radius.inner} p="$3" gap="$1.5">
         <XStack alignItems="center" gap="$2">
           <Ionicons name={icon} size={16} color={t.primary} />
           <Text style={{ fontFamily: FONT_BOLD, fontSize: 14, color: t.text, flexShrink: 1 }}>{heading}</Text>
@@ -280,7 +280,7 @@ function SwitchPlanWarning({ workouts, today }) {
   const replaced = workouts.length - logged
   const n = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`
   return (
-    <XStack gap="$2.5" p="$3" borderRadius={14} borderWidth={1} borderColor={t.status.partial} backgroundColor={t.surfaceRaised}>
+    <XStack gap="$2.5" p="$3" borderRadius={t.radius.inner} borderWidth={1} borderColor={t.status.partial} backgroundColor={t.surfaceRaised}>
       <Ionicons name="warning-outline" size={18} color={t.status.partial} style={{ marginTop: 1 }} />
       <YStack flex={1} gap="$1.5">
         <Text style={{ fontFamily: FONT_BOLD, fontSize: 14, color: t.text }}>Switching replaces your upcoming workouts</Text>
@@ -463,7 +463,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
           <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 28, color: t.text }}>{editingPlan ? 'Edit Your Plan' : creatingPlan && planRange ? 'New Race Plan' : 'Set Up Your Race'}</Text>
         </YStack>
 
-        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$5" gap="$4" style={t.cardShadow}>
+        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$5" gap="$4" style={t.cardShadow}>
           <YStack gap="$2">
             <Paragraph style={{ fontFamily: FONT_SEMIBOLD }} fontSize={11} letterSpacing={0.6} color={t.subtle} textTransform="uppercase">Race name</Paragraph>
             <Input value={raceNameInput} onChangeText={setRaceNameInput} placeholder="e.g. Ironman 70.3 Oceanside" placeholderTextColor={t.subtle} borderColor={t.border} borderRadius={12} backgroundColor={t.surfaceRaised} color={t.text} style={{ fontFamily: FONT_REGULAR }} />
@@ -556,7 +556,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
         </Text>
       </YStack>
 
-      <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$4" gap="$1" style={t.cardShadow}>
+      <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$1" style={t.cardShadow}>
         <YStack>
           <Paragraph style={{ fontFamily: FONT_REGULAR }} color={t.subtle} fontSize={13}>{planRange.weeks}-week plan</Paragraph>
           <Paragraph style={{ fontFamily: FONT_REGULAR }} color={t.subtle} fontSize={13}>Start: {formatOrdinalDate(planRange.start)}</Paragraph>
@@ -574,7 +574,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
         </YStack>
       </Card>
 
-      <XStack alignSelf="center" borderWidth={1} borderColor={t.border} borderRadius={999} p={3} backgroundColor={t.surface}>
+      <XStack alignSelf="center" borderWidth={1} borderColor={t.border} borderRadius={t.radius.pill} p={3} backgroundColor={t.surface}>
         {[['month', 'Month', 'calendar-outline'], ['list', 'Week by week', 'list-outline']].map(([key, label, icon]) => (
           <Pressable
             key={key}
@@ -587,7 +587,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
               gap: 6,
               paddingVertical: 7,
               paddingHorizontal: 14,
-              borderRadius: 999,
+              borderRadius: t.radius.pill,
               backgroundColor: view === key ? t.primary : 'transparent',
             }}
           >
@@ -598,7 +598,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
       </XStack>
 
       {view === 'list' && (
-        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$4" style={t.cardShadow}>
+        <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" style={t.cardShadow}>
           <PlanWeekList onOpenDay={openDay} />
         </Card>
       )}
@@ -607,7 +607,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
 
       {view === 'month' && (<>
 
-      <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$3" style={t.cardShadow}>
+      <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$3" style={t.cardShadow}>
         <Calendar
           customHeader={showWeeks ? HeaderWithWeekGutter : HeaderWithWeekdays}
           markedDates={markedDates}
@@ -634,7 +634,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
 
       {volumeCard}
 
-      <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} p="$4" gap="$3" style={t.cardShadow}>
+      <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" style={t.cardShadow}>
         <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 17, color: t.text }}>
           {formatLongDate(selectedDate)} {isRaceDay ? '· Race Day' : ''}
         </Text>

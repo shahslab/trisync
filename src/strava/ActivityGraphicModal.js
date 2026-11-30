@@ -81,7 +81,7 @@ export default function ActivityGraphicModal({ workout, plan, visible, onClose }
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: t.overlay, alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-        <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={20} p="$4" gap="$3" alignItems="center">
+        <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" alignItems="center">
           <Text style={{ fontFamily: FONT_BOLD, fontSize: 16, color: t.text, alignSelf: 'flex-start' }}>Activity graphic</Text>
 
           <View style={{ width: previewSize, height: previewSize, borderRadius: 12, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>

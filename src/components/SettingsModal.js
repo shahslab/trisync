@@ -13,6 +13,7 @@ import { FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD } from '../training/trainingUtil
 const MODES = [
   { id: 'dark', label: 'Dark' },
   { id: 'light', label: 'Light' },
+  { id: 'split', label: 'Split' },
   { id: 'gradient', label: 'Gradient' },
 ]
 
@@ -250,7 +251,7 @@ export default function SettingsModal({ visible, onClose }) {
         {/* Inner Pressable swallows taps so only the backdrop closes the dialog */}
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 420, maxHeight: '90%' }}>
           {/* maxHeight + flexShrink keep the dialog on screen; the ScrollView takes the overflow */}
-          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={20} overflow="hidden" maxHeight="100%" flexShrink={1}>
+          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} overflow="hidden" maxHeight="100%" flexShrink={1}>
             <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ padding: 20, gap: 20 }}>
               <XStack justifyContent="space-between" alignItems="center" width="100%">
                 <Text style={{ fontFamily: FONT_BOLD, fontSize: 18, color: t.text }}>Settings</Text>

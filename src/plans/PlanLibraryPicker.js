@@ -93,7 +93,7 @@ export default function PlanLibraryPicker({ selection, onChange, raceIso, today,
           )}
 
           {entry && (
-            <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={14} p="$3" gap="$1.5">
+            <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={t.radius.inner} p="$3" gap="$1.5">
               <XStack alignItems="center" gap="$2">
                 <Ionicons name="document-text-outline" size={16} color={t.primary} />
                 <Text style={{ fontFamily: FONT_BOLD, fontSize: 14, color: t.text, flexShrink: 1 }}>

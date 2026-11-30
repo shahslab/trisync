@@ -61,7 +61,7 @@ export default function RaceWeekCard() {
   }
 
   return (
-    <Card backgroundColor={t.surface} borderColor={`${t.race}88`} borderWidth={1} borderRadius={20} p="$4" gap="$3" style={t.cardShadow}>
+    <Card backgroundColor={t.surface} borderColor={`${t.race}88`} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" style={t.cardShadow}>
       <XStack alignItems="center" gap="$2">
         <Ionicons name="trophy-outline" size={18} color={t.race} />
         <Text style={{ fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 1.5, color: t.race, textTransform: 'uppercase' }}>

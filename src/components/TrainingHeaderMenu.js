@@ -61,7 +61,7 @@ export default function TrainingHeaderMenu() {
           borderWidth={1}
           borderColor={t.border}
           backgroundColor={t.surfaceSolid}
-          borderRadius={14}
+          borderRadius={t.radius.inner}
           padding="$2"
           elevate
         >

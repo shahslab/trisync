@@ -1,3 +1,5 @@
+import { Platform } from 'react-native'
+
 export const WORKOUT_TYPES = {
   SWIM: 'Swim',
   BIKE: 'Bike',
@@ -152,12 +154,17 @@ export function formatPlanNotes(notes) {
   return [before, ...sections].filter(Boolean).join('\n\n')
 }
 
-// Colours live in src/theme (useTheme); only fonts and theme-derived styles are here
-export const FONT_REGULAR = 'JosefinSans_400Regular'
-export const FONT_MEDIUM = 'JosefinSans_500Medium'
-export const FONT_SEMIBOLD = 'JosefinSans_600SemiBold'
-export const FONT_BOLD = 'JosefinSans_700Bold'
-export const FONT_EXTRABOLD = 'JosefinSans_700Bold' // Josefin Sans tops out at Bold
+// Colours live in src/theme (useTheme); only fonts and theme-derived styles are here.
+// On web each font is a CSS variable that ThemeProvider sets from the theme's `fonts`, so a
+// theme can change the typeface everywhere (Split uses IBM Plex); native always uses Josefin Sans.
+const font = (name, fallback) => (Platform.OS === 'web' ? `var(--font-${name}, ${fallback})` : fallback)
+export const FONT_REGULAR = font('regular', 'JosefinSans_400Regular')
+export const FONT_MEDIUM = font('medium', 'JosefinSans_500Medium')
+export const FONT_SEMIBOLD = font('semibold', 'JosefinSans_600SemiBold')
+export const FONT_BOLD = font('bold', 'JosefinSans_700Bold')
+export const FONT_EXTRABOLD = font('bold', 'JosefinSans_700Bold') // Josefin Sans tops out at Bold
+// Numbers that read like a bike computer in Split; the regular semibold elsewhere
+export const FONT_MONO = font('mono', 'JosefinSans_600SemiBold')
 
 export const notesInputStyle = (theme) => ({
   borderWidth: 1,

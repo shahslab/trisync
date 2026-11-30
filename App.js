@@ -15,6 +15,8 @@ import {
   JosefinSans_600SemiBold,
   JosefinSans_700Bold,
 } from '@expo-google-fonts/josefin-sans'
+import { IBMPlexSans_400Regular, IBMPlexSans_500Medium, IBMPlexSans_600SemiBold, IBMPlexSans_700Bold } from '@expo-google-fonts/ibm-plex-sans'
+import { IBMPlexMono_600SemiBold } from '@expo-google-fonts/ibm-plex-mono'
 
 import TrainingCalendarScreen from './src/screens/TrainingCalendarScreen'
 import TodaysActivitiesScreen from './src/screens/TodaysActivitiesScreen'
@@ -45,7 +47,13 @@ function AppShell() {
     JosefinSans_500Medium,
     JosefinSans_600SemiBold,
     JosefinSans_700Bold,
-    })
+    // The Split theme's fonts
+    IBMPlexSans_400Regular,
+    IBMPlexSans_500Medium,
+    IBMPlexSans_600SemiBold,
+    IBMPlexSans_700Bold,
+    IBMPlexMono_600SemiBold,
+  })
 
   const screenOptions = useMemo(() => ({
     headerStyle: { backgroundColor: t.header },

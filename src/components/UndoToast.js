@@ -37,7 +37,7 @@ export default function UndoToast() {
           backgroundColor: t.surfaceSolid,
           borderColor: t.border,
           borderWidth: 1,
-          borderRadius: 14,
+          borderRadius: t.radius.inner,
           paddingVertical: 10,
           paddingLeft: 16,
           paddingRight: 8,

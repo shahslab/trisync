@@ -125,7 +125,7 @@ export function PlanVolumeChart({ onSelectWeek, asCard }) {
 
   if (!asCard) return chart
   return (
-    <YStack backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={20} padding="$4" style={t.cardShadow}>
+    <YStack backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} padding="$4" style={t.cardShadow}>
       {chart}
     </YStack>
   )

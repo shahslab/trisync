@@ -40,7 +40,7 @@ export default function CalendarExportModal({ plan, onClose }) {
       <Pressable style={{ flex: 1, backgroundColor: t.overlay, alignItems: 'center', justifyContent: 'center', padding: 16 }} onPress={close}>
         {/* Inner Pressable swallows taps so only the backdrop closes the dialog */}
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 420, maxHeight: '90%' }}>
-          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={20} overflow="hidden" maxHeight="100%" flexShrink={1}>
+          <YStack backgroundColor={t.surfaceSolid} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} overflow="hidden" maxHeight="100%" flexShrink={1}>
             <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ padding: 20, gap: 14 }}>
               <XStack justifyContent="space-between" alignItems="center" width="100%">
                 <Text style={{ fontFamily: FONT_BOLD, fontSize: 18, color: t.text }}>Add to Calendar</Text>

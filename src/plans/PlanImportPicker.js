@@ -34,7 +34,7 @@ export default function PlanImportPicker({ imported, onChange, onError, raceIso,
       <Text style={body}>Load your own plan from a JSON file, set to finish on your race day.</Text>
 
       {plan ? (
-        <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={14} p="$3" gap="$1.5">
+        <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={t.radius.inner} p="$3" gap="$1.5">
           <XStack alignItems="center" gap="$2">
             <Ionicons name="document-text-outline" size={16} color={t.primary} />
             <Text style={{ fontFamily: FONT_BOLD, fontSize: 14, color: t.text, flexShrink: 1 }}>
