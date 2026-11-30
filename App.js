@@ -15,20 +15,16 @@ import TrainingCalendarScreen from './src/screens/TrainingCalendarScreen'
 import TodaysActivitiesScreen from './src/screens/TodaysActivitiesScreen'
 import TrainingHeaderMenu from './src/components/TrainingHeaderMenu'
 import HeaderLogo from './src/components/HeaderLogo'
+import TabBar from './src/components/TabBar'
 import { TrainingProvider, useTraining } from './src/training/TrainingContext'
 import SplashOverlay from './src/components/SplashOverlay'
 import UndoToast from './src/components/UndoToast'
 import { AccountGate } from './src/account/AccountContext'
 import { StravaProvider } from './src/strava/StravaContext'
-import { FONT_BOLD, FONT_SEMIBOLD } from './src/training/trainingUtils'
+import { FONT_MONO } from './src/training/trainingUtils'
 import { ThemeProvider, AppBackground, useTheme } from './src/theme/ThemeContext'
 
 const Tab = createBottomTabNavigator()
-
-// Tabs are words, with a short line above the active one instead of an icon
-const TabLine = ({ focused, color }) => (
-  <View style={{ width: 22, height: 2, borderRadius: 1, backgroundColor: focused ? color : 'transparent' }} />
-)
 
 export default function App() {
   return (
@@ -52,25 +48,12 @@ function AppShell() {
     headerStyle: { backgroundColor: t.header },
     headerShadowVisible: false,
     headerTintColor: t.text,
-    headerTitleStyle: { fontFamily: FONT_BOLD, color: t.text },
+    // Page names read like a bike computer's screen label: small monospaced capitals
+    headerTitleStyle: { fontFamily: FONT_MONO, fontSize: 14, letterSpacing: 1.2, textTransform: 'uppercase', color: t.text },
     headerLeft: () => <HeaderLogo />,
     headerRight: () => <TrainingHeaderMenu />,
     // Transparent scenes let the gradient (drawn by AppBackground) show through
     sceneStyle: { backgroundColor: 'transparent' },
-    tabBarStyle: {
-      backgroundColor: t.tabBar,
-      borderTopColor: t.border,
-      borderTopWidth: 1,
-      height: 62,
-      paddingBottom: 10,
-      paddingTop: 10,
-      ...(t.gradient ? { backdropFilter: 'blur(18px)' } : null),
-    },
-    tabBarActiveTintColor: t.primary,
-    tabBarInactiveTintColor: t.subtle,
-    tabBarLabelStyle: { fontFamily: FONT_SEMIBOLD, fontSize: 13 },
-    // The icon slot only holds the short active line, so keep it small
-    tabBarIconStyle: { flex: 0, height: 6, marginBottom: 6 },
   }), [t])
 
   const navigationTheme = useMemo(() => {
@@ -120,6 +103,7 @@ function MainTabs({ screenOptions }) {
   return (
     <Tab.Navigator
       screenOptions={screenOptions}
+      tabBar={(props) => <TabBar {...props} />}
       // New users land on the Calendar tab's "Set Up Your Race" form
       initialRouteName={planRange ? 'TodaysActivities' : 'TrainingPlan'}
     >
@@ -129,7 +113,6 @@ function MainTabs({ screenOptions }) {
         options={{
           headerTitle: "Today's Activities",
           tabBarLabel: 'Today',
-          tabBarIcon: TabLine,
         }}
       />
       <Tab.Screen
@@ -138,7 +121,6 @@ function MainTabs({ screenOptions }) {
         options={{
           headerTitle: 'Training Plan',
           tabBarLabel: 'Calendar',
-          tabBarIcon: TabLine,
         }}
       />
     </Tab.Navigator>

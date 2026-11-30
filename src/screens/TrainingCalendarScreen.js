@@ -548,14 +548,11 @@ export default function TrainingCalendarScreen({ navigation, route }) {
       style={{ flex: 1, backgroundColor: t.bg }}
       contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 40 }}
     >
-      <YStack gap="$0.5">
-        <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">
-          Training Plan
-        </Paragraph>
-        <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 24, color: t.text }}>
-          {planRange.raceName || 'Race Plan'}
-        </Text>
-      </YStack>
+      {/* The header already says Training Plan */}
+      <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 24, color: t.text }}>
+        {planRange.raceName || 'Race Plan'}
+      </Text>
+
 
       <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$1" style={t.cardShadow}>
         <Readouts

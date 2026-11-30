@@ -11,7 +11,7 @@ export default function HeaderLogo() {
   return (
     <Image
       source={require('../../assets/brand/tri-glyph.png')}
-      style={{ width: WIDTH, height: WIDTH * GLYPH_ASPECT, tintColor: t.text, marginLeft: 16, marginRight: 10 }}
+      style={{ width: WIDTH, height: WIDTH * GLYPH_ASPECT, tintColor: t.text, marginLeft: 16, marginRight: 4 }}
       resizeMode="contain"
       accessibilityLabel="TriSync"
     />
