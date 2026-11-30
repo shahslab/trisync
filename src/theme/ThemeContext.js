@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { Platform, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { DEFAULT_APPEARANCE, GRADIENTS, themeFor } from './themes'
@@ -15,7 +15,12 @@ export function ThemeProvider({ children }) {
 
   // Reads the saved appearance; also called after an account's data replaces the device's
   const reload = () => AsyncStorage.getItem(STORAGE_KEY)
-    .then((stored) => setAppearanceState({ ...DEFAULT_APPEARANCE, ...(stored ? JSON.parse(stored) : null) }))
+    .then((stored) => {
+      const saved = { ...DEFAULT_APPEARANCE, ...(stored ? JSON.parse(stored) : null) }
+      // 'split' was briefly its own appearance; its look is now everyone's, on Dark's colours
+      if (!['dark', 'light', 'gradient'].includes(saved.mode)) saved.mode = 'dark'
+      setAppearanceState(saved)
+    })
     .catch(() => {})
 
   useEffect(() => {
@@ -31,14 +36,7 @@ export function ThemeProvider({ children }) {
     })
   }
 
-  const value = useMemo(() => {
-    const theme = themeFor(appearance)
-    // FONT_* read these on web, so the theme's typeface applies everywhere at once
-    if (Platform.OS === 'web' && typeof document !== 'undefined') {
-      Object.entries(theme.fonts).forEach(([name, family]) => document.documentElement.style.setProperty(`--font-${name}`, family))
-    }
-    return { theme, appearance, setAppearance, reload }
-  }, [appearance])
+  const value = useMemo(() => ({ theme: themeFor(appearance), appearance, setAppearance, reload }), [appearance])
 
   // Avoid flashing the default theme before the saved one loads
   if (!loaded) return null

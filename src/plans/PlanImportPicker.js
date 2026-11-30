@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { Pill } from '../training/WorkoutRow'
 import { useTheme } from '../theme/ThemeContext'
 import { importPlanFile, PLAN_FILE_EXAMPLE } from './planImport'
-import { formatOrdinalDate, subtractDays, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD } from '../training/trainingUtils'
+import { formatOrdinalDate, subtractDays, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_MONO } from '../training/trainingUtils'
 
 const MONO = Platform.select({ web: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', ios: 'Menlo', default: 'monospace' })
 
@@ -15,7 +15,7 @@ const MONO = Platform.select({ web: 'ui-monospace, SFMono-Regular, Menlo, Consol
 export default function PlanImportPicker({ imported, onChange, onError, raceIso, today }) {
   const t = useTheme()
   const [showFormat, setShowFormat] = useState(false)
-  const label = { fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 0.6, color: t.subtle, textTransform: 'uppercase' }
+  const label = { fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }
   const body = { fontFamily: FONT_REGULAR, fontSize: 12.5, lineHeight: 18, color: t.subtle }
 
   const choose = async () => {

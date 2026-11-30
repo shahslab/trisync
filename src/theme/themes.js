@@ -2,23 +2,12 @@
 // text, blue accents). Gradient themes paint a gradient behind the whole app and
 // use translucent, tinted surfaces on top of it, built on a dark or light base.
 
-// Corner radii: cards, cards inside cards, and pill buttons
-const ROUND = { card: 20, inner: 16, pill: 999 }
-
-// Fonts, applied on web through CSS variables (see FONT_* in trainingUtils)
-const JOSEFIN = {
-  regular: 'JosefinSans_400Regular',
-  medium: 'JosefinSans_500Medium',
-  semibold: 'JosefinSans_600SemiBold',
-  bold: 'JosefinSans_700Bold',
-  mono: 'JosefinSans_600SemiBold',
-}
+// Corner radii: cards, cards inside cards, and buttons
+const ROUND = { card: 10, inner: 8, pill: 8 }
 
 const dark = {
   isDark: true,
-  variant: 'classic',
   radius: ROUND,
-  fonts: JOSEFIN,
   gradient: null,
   bg: '#0b0b0d',
   bgSolid: '#0b0b0d', // opaque stand-in for bg (text drawn on light fills, overlays)
@@ -40,15 +29,13 @@ const dark = {
   status: { done: '#2fd36b', partial: '#ff8a3d', missed: '#f43f6b', upcoming: '#a1a1aa', skipped: '#8b7cf6' },
   race: '#facc15',
   strava: '#fc4c02', // Strava's brand orange, for the linked-activity badge
-  cardShadow: { boxShadow: '0 8px 24px rgba(0,0,0,0.35)' },
+  cardShadow: {}, // flat panels: borders, no drop shadows
   overlay: 'rgba(0,0,0,0.7)',
 }
 
 const light = {
   isDark: false,
-  variant: 'classic',
   radius: ROUND,
-  fonts: JOSEFIN,
   gradient: null,
   bg: '#f4f4f5',
   bgSolid: '#f4f4f5',
@@ -70,47 +57,8 @@ const light = {
   status: { done: '#16a34a', partial: '#ea580c', missed: '#e11d48', upcoming: '#71717a', skipped: '#7c3aed' },
   race: '#ca8a04',
   strava: '#fc4c02',
-  cardShadow: { boxShadow: '0 6px 20px rgba(24,24,27,0.08)' },
-  overlay: 'rgba(24,24,27,0.45)',
-}
-
-// Split: a dark, bike-computer look. Near-black panels with hairline borders, square-ish
-// corners, IBM Plex with monospaced numbers, and one lime accent. variant 'split' also
-// switches a few layouts (WeekStrip bars, the plan summary row, segmented status buttons).
-const split = {
-  isDark: true,
-  variant: 'split',
-  radius: { card: 10, inner: 8, pill: 8 },
-  fonts: {
-    regular: 'IBMPlexSans_400Regular',
-    medium: 'IBMPlexSans_500Medium',
-    semibold: 'IBMPlexSans_600SemiBold',
-    bold: 'IBMPlexSans_700Bold',
-    mono: 'IBMPlexMono_600SemiBold',
-  },
-  gradient: null,
-  bg: '#0e0f11',
-  bgSolid: '#0e0f11',
-  header: '#0e0f11',
-  tabBar: '#0e0f11',
-  surface: '#16171a',
-  surfaceSolid: '#16171a',
-  surfaceRaised: '#1e2024',
-  border: '#26282d',
-  text: '#e8eaed',
-  subtle: '#9aa0a8',
-  disabled: '#3a3d44',
-  planRing: '#3a3d44',
-  primary: '#c6f432',
-  secondary: '#c6f432',
-  onAccent: '#0e0f11',
-  danger: '#f2555a',
-  dangerBorder: '#5a2024',
-  status: { done: '#3dd68c', partial: '#ff8a3d', missed: '#f2555a', upcoming: '#9aa0a8', skipped: '#9b8cff' },
-  race: '#facc15',
-  strava: '#fc4c02',
   cardShadow: {},
-  overlay: 'rgba(0,0,0,0.7)',
+  overlay: 'rgba(24,24,27,0.45)',
 }
 
 // Translucent surfaces that let the gradient show through (blurred on web)
@@ -122,7 +70,7 @@ const glass = {
     surfaceRaised: 'rgba(255,255,255,0.07)',
     border: 'rgba(255,255,255,0.12)',
     planRing: 'rgba(255,255,255,0.22)',
-    cardShadow: { boxShadow: '0 8px 24px rgba(0,0,0,0.25)', backdropFilter: 'blur(18px)' },
+    cardShadow: { backdropFilter: 'blur(18px)' },
   },
   light: {
     header: 'transparent',
@@ -131,7 +79,7 @@ const glass = {
     surfaceRaised: 'rgba(255,255,255,0.7)',
     border: 'rgba(255,255,255,0.85)',
     planRing: 'rgba(24,24,27,0.18)',
-    cardShadow: { boxShadow: '0 6px 20px rgba(24,24,27,0.08)', backdropFilter: 'blur(18px)' },
+    cardShadow: { backdropFilter: 'blur(18px)' },
   },
 }
 
@@ -150,10 +98,10 @@ export const GRADIENTS = [
 // workoutsBy: 'time' | 'distance', how timed rides and runs are shown (distanceEstimate.js)
 export const DEFAULT_APPEARANCE = { mode: 'dark', gradientId: 'aurora', units: 'imperial', workoutsBy: 'time' }
 
-// appearance: { mode: 'dark' | 'light' | 'split' | 'gradient', gradientId }
+// appearance: { mode: 'dark' | 'light' | 'gradient', gradientId }. Anything else (such as
+// 'split', an appearance that became the app's only layout) shows Dark.
 export function themeFor({ mode, gradientId }) {
   if (mode === 'light') return { ...light, name: 'light' }
-  if (mode === 'split') return { ...split, name: 'split' }
   if (mode !== 'gradient') return { ...dark, name: 'dark' }
 
   const preset = GRADIENTS.find((g) => g.id === gradientId) || GRADIENTS[0]

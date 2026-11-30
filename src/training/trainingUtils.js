@@ -1,5 +1,3 @@
-import { Platform } from 'react-native'
-
 export const WORKOUT_TYPES = {
   SWIM: 'Swim',
   BIKE: 'Bike',
@@ -155,16 +153,13 @@ export function formatPlanNotes(notes) {
 }
 
 // Colours live in src/theme (useTheme); only fonts and theme-derived styles are here.
-// On web each font is a CSS variable that ThemeProvider sets from the theme's `fonts`, so a
-// theme can change the typeface everywhere (Split uses IBM Plex); native always uses Josefin Sans.
-const font = (name, fallback) => (Platform.OS === 'web' ? `var(--font-${name}, ${fallback})` : fallback)
-export const FONT_REGULAR = font('regular', 'JosefinSans_400Regular')
-export const FONT_MEDIUM = font('medium', 'JosefinSans_500Medium')
-export const FONT_SEMIBOLD = font('semibold', 'JosefinSans_600SemiBold')
-export const FONT_BOLD = font('bold', 'JosefinSans_700Bold')
-export const FONT_EXTRABOLD = font('bold', 'JosefinSans_700Bold') // Josefin Sans tops out at Bold
-// Numbers that read like a bike computer in Split; the regular semibold elsewhere
-export const FONT_MONO = font('mono', 'JosefinSans_600SemiBold')
+// IBM Plex Sans, with IBM Plex Mono for numbers that read like a bike computer.
+export const FONT_REGULAR = 'IBMPlexSans_400Regular'
+export const FONT_MEDIUM = 'IBMPlexSans_500Medium'
+export const FONT_SEMIBOLD = 'IBMPlexSans_600SemiBold'
+export const FONT_BOLD = 'IBMPlexSans_700Bold'
+export const FONT_EXTRABOLD = 'IBMPlexSans_700Bold'
+export const FONT_MONO = 'IBMPlexMono_600SemiBold'
 
 export const notesInputStyle = (theme) => ({
   borderWidth: 1,
@@ -213,6 +208,12 @@ export const shortWeekday = (isoStr) => SHORT_DAYS[new Date(`${isoStr}T00:00:00`
 export function formatShortDay(isoStr) {
   const d = new Date(`${isoStr}T00:00:00`)
   return `${SHORT_DAYS[d.getDay()]} ${d.getDate()}`
+}
+
+// e.g. "26 Oct"
+export function formatShortDate(isoStr) {
+  const d = new Date(`${isoStr}T00:00:00`)
+  return `${d.getDate()} ${MONTH_NAMES[d.getMonth()].slice(0, 3)}`
 }
 
 function ordinalSuffix(day) {

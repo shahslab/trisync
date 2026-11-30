@@ -3,18 +3,11 @@ import { TamaguiProvider, Theme } from 'tamagui'
 import tamaguiConfig from './tamagui.config'
 
 import { Platform, View } from 'react-native'
-import { Ionicons } from '@expo/vector-icons'
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native'
 
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 
-import {
-  useFonts,
-  JosefinSans_400Regular,
-  JosefinSans_500Medium,
-  JosefinSans_600SemiBold,
-  JosefinSans_700Bold,
-} from '@expo-google-fonts/josefin-sans'
+import { useFonts } from 'expo-font'
 import { IBMPlexSans_400Regular, IBMPlexSans_500Medium, IBMPlexSans_600SemiBold, IBMPlexSans_700Bold } from '@expo-google-fonts/ibm-plex-sans'
 import { IBMPlexMono_600SemiBold } from '@expo-google-fonts/ibm-plex-mono'
 
@@ -32,6 +25,11 @@ import { ThemeProvider, AppBackground, useTheme } from './src/theme/ThemeContext
 
 const Tab = createBottomTabNavigator()
 
+// Tabs are words, with a short line above the active one instead of an icon
+const TabLine = ({ focused, color }) => (
+  <View style={{ width: 22, height: 2, borderRadius: 1, backgroundColor: focused ? color : 'transparent' }} />
+)
+
 export default function App() {
   return (
     <ThemeProvider>
@@ -43,11 +41,6 @@ export default function App() {
 function AppShell() {
   const t = useTheme()
   const [fontsLoaded] = useFonts({
-    JosefinSans_400Regular,
-    JosefinSans_500Medium,
-    JosefinSans_600SemiBold,
-    JosefinSans_700Bold,
-    // The Split theme's fonts
     IBMPlexSans_400Regular,
     IBMPlexSans_500Medium,
     IBMPlexSans_600SemiBold,
@@ -68,14 +61,16 @@ function AppShell() {
       backgroundColor: t.tabBar,
       borderTopColor: t.border,
       borderTopWidth: 1,
-      height: 72,
+      height: 62,
       paddingBottom: 10,
-      paddingTop: 8,
+      paddingTop: 10,
       ...(t.gradient ? { backdropFilter: 'blur(18px)' } : null),
     },
     tabBarActiveTintColor: t.primary,
     tabBarInactiveTintColor: t.subtle,
-    tabBarLabelStyle: { fontFamily: FONT_SEMIBOLD, fontSize: 11.5 },
+    tabBarLabelStyle: { fontFamily: FONT_SEMIBOLD, fontSize: 13 },
+    // The icon slot only holds the short active line, so keep it small
+    tabBarIconStyle: { flex: 0, height: 6, marginBottom: 6 },
   }), [t])
 
   const navigationTheme = useMemo(() => {
@@ -134,7 +129,7 @@ function MainTabs({ screenOptions }) {
         options={{
           headerTitle: "Today's Activities",
           tabBarLabel: 'Today',
-          tabBarIcon: ({ color, size }) => <Ionicons name="today-outline" size={size} color={color} />,
+          tabBarIcon: TabLine,
         }}
       />
       <Tab.Screen
@@ -143,7 +138,7 @@ function MainTabs({ screenOptions }) {
         options={{
           headerTitle: 'Training Plan',
           tabBarLabel: 'Calendar',
-          tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} />,
+          tabBarIcon: TabLine,
         }}
       />
     </Tab.Navigator>

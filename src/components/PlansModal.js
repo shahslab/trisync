@@ -7,7 +7,7 @@ import { useTraining } from '../training/TrainingContext'
 import { Pill } from '../training/WorkoutRow'
 import { useTheme } from '../theme/ThemeContext'
 import { calendarExportSupported } from '../calendar/icsExport'
-import { daysBetween, formatOrdinalDate, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD } from '../training/trainingUtils'
+import { daysBetween, formatOrdinalDate, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_MONO } from '../training/trainingUtils'
 
 // Alert.alert does nothing on web, so confirm there with the browser dialog
 function confirmDelete(name, onConfirm) {
@@ -54,7 +54,7 @@ function PlanCard({ plan, active, today, onSelect, onEdit, onExport, onDelete })
           <XStack alignItems="center" gap="$2" flexWrap="wrap">
             <Text style={{ fontFamily: FONT_BOLD, fontSize: 16, color: t.text }}>{name}</Text>
             {active && (
-              <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 10.5, letterSpacing: 0.6, color: t.primary, textTransform: 'uppercase' }}>
+              <Text style={{ fontFamily: FONT_MONO, fontSize: 10.5, letterSpacing: 0.8, color: t.primary, textTransform: 'uppercase' }}>
                 Current
               </Text>
             )}
@@ -109,7 +109,7 @@ export default function PlansModal({ visible, onClose, onNewPlan, onEditPlan, on
     />
   )
 
-  const sectionLabel = { fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 1, color: t.subtle, textTransform: 'uppercase' }
+  const sectionLabel = { fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>

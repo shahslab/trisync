@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons'
 
 import { useTheme } from '../theme/ThemeContext'
 import { reportDetails, githubIssueUrl, bugEmailUrl, BUG_EMAIL } from './bugReport'
-import { FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD } from '../training/trainingUtils'
+import { FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_MONO } from '../training/trainingUtils'
 
 // Two ways to report a bug, both pre-filled with the device details listed here
 export default function ReportBugModal({ visible, onClose }) {
@@ -43,7 +43,7 @@ export default function ReportBugModal({ visible, onClose }) {
             </Text>
 
             <YStack gap="$2">
-              <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 11, letterSpacing: 0.6, color: t.subtle, textTransform: 'uppercase' }}>
+              <Text style={{ fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }}>
                 Added to your report
               </Text>
               <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={12} p="$3" gap="$1">

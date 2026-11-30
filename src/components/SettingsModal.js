@@ -8,12 +8,11 @@ import { Pill } from '../training/WorkoutRow'
 import { useStrava } from '../strava/StravaContext'
 import { backupSupported, exportBackup, importBackup } from '../backup/backup'
 import { useAccount } from '../account/AccountContext'
-import { FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD } from '../training/trainingUtils'
+import { FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_MONO } from '../training/trainingUtils'
 
 const MODES = [
   { id: 'dark', label: 'Dark' },
   { id: 'light', label: 'Light' },
-  { id: 'split', label: 'Split' },
   { id: 'gradient', label: 'Gradient' },
 ]
 
@@ -30,7 +29,7 @@ const UNITS = [
 function SectionLabel({ children }) {
   const t = useTheme()
   return (
-    <Text style={{ fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 1, color: t.subtle, textTransform: 'uppercase' }}>
+    <Text style={{ fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }}>
       {children}
     </Text>
   )

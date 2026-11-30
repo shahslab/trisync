@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { Pill } from '../training/WorkoutRow'
 import { useTheme } from '../theme/ThemeContext'
 import { PLAN_LIBRARY } from './planLibrary'
-import { daysBetween, formatOrdinalDate, subtractDays, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD } from '../training/trainingUtils'
+import { daysBetween, formatOrdinalDate, subtractDays, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_MONO } from '../training/trainingUtils'
 
 const DISTANCES = ['Sprint', 'Olympic', '70.3', '140.6']
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced']
@@ -38,7 +38,7 @@ function Choice({ label, active, disabled, onPress }) {
 // `noneText` describes what "None" means on this form; `defaultWeeks` is the length picked first, if it fits.
 export default function PlanLibraryPicker({ selection, onChange, raceIso, today, imported, noneText, defaultWeeks }) {
   const t = useTheme()
-  const label = { fontFamily: FONT_SEMIBOLD, fontSize: 11, letterSpacing: 0.6, color: t.subtle, textTransform: 'uppercase' }
+  const label = { fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }
   const body = { fontFamily: FONT_REGULAR, fontSize: 12.5, lineHeight: 18, color: t.subtle }
 
   const weeksToRace = raceIso ? Math.floor((daysBetween(today, raceIso) + 1) / 7) : null

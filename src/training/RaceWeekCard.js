@@ -4,7 +4,7 @@ import { Pressable, Text, TextInput } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { useTheme } from '../theme/ThemeContext'
 import { useTraining } from './TrainingContext'
-import { daysBetween, formatLongDate, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_EXTRABOLD } from './trainingUtils'
+import { daysBetween, formatLongDate, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_EXTRABOLD, FONT_MONO } from './trainingUtils'
 
 // How many days before the race the card appears
 const RACE_WEEK_DAYS = 7
@@ -64,7 +64,7 @@ export default function RaceWeekCard() {
     <Card backgroundColor={t.surface} borderColor={`${t.race}88`} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$3" style={t.cardShadow}>
       <XStack alignItems="center" gap="$2">
         <Ionicons name="trophy-outline" size={18} color={t.race} />
-        <Text style={{ fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 1.5, color: t.race, textTransform: 'uppercase' }}>
+        <Text style={{ fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.race, textTransform: 'uppercase' }}>
           {daysToRace === 0 ? 'Race day' : 'Race week'}
         </Text>
       </XStack>
@@ -109,7 +109,7 @@ export default function RaceWeekCard() {
 
       <YStack gap="$1">
         <XStack justifyContent="space-between" alignItems="baseline" mb="$1">
-          <Text style={{ fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 1.5, color: t.subtle, textTransform: 'uppercase' }}>Checklist</Text>
+          <Text style={{ fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }}>Checklist</Text>
           <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 12.5, color: ticked === RACE_CHECKLIST.length ? t.status.done : t.subtle }}>
             {ticked} of {RACE_CHECKLIST.length}
           </Text>

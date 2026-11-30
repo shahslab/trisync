@@ -9,11 +9,12 @@ import { useTraining, isLogged } from '../training/TrainingContext'
 import { Pill, WorkoutList, AddWorkoutForm } from '../training/WorkoutRow'
 import PlanProgress from '../training/PlanProgress'
 import PlanWeekList from '../training/PlanWeekList'
+import Readouts from '../components/Readouts'
 import { PlanVolumeChart } from '../training/TrainingVolume'
 import {
-  isoToDisplay, displayToIso, formatLongDate, formatOrdinalDate, daysBetween, subtractDays, planWeekOf, toIsoDate,
+  isoToDisplay, displayToIso, formatLongDate, formatOrdinalDate, formatShortDate, daysBetween, subtractDays, planWeekOf, toIsoDate,
   mondayOf, dayStatus,
-  FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_EXTRABOLD,
+  FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_EXTRABOLD, FONT_MONO
 } from '../training/trainingUtils'
 import { useTheme } from '../theme/ThemeContext'
 import PlanLibraryPicker, { planLibrarySupported, loadLibraryPlan, findEntry } from '../plans/PlanLibraryPicker'
@@ -150,7 +151,7 @@ function DayCell({ date, state, marking, onPress }) {
               left: -3,
               width: 38,
               height: 38,
-              borderRadius: 19,
+              borderRadius: 10,
               borderWidth: 2,
               borderColor: t.primary,
             }}
@@ -163,7 +164,7 @@ function DayCell({ date, state, marking, onPress }) {
             left: 0,
             width: 32,
             height: 32,
-            borderRadius: 16,
+            borderRadius: 8,
             backgroundColor: circleBg,
             borderWidth: hasBorder ? 2 : 0,
             borderColor,
@@ -261,7 +262,7 @@ function PlanSourceNote({ source }) {
     : { icon: 'create-outline', heading: 'Your own plan', detail: 'Started blank, with workouts you added yourself.' }
   return (
     <YStack gap="$2">
-      <Paragraph style={{ fontFamily: FONT_SEMIBOLD }} fontSize={11} letterSpacing={0.6} color={t.subtle} textTransform="uppercase">Plan</Paragraph>
+      <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">Plan</Paragraph>
       <YStack backgroundColor={t.surfaceRaised} borderColor={t.border} borderWidth={1} borderRadius={t.radius.inner} p="$3" gap="$1.5">
         <XStack alignItems="center" gap="$2">
           <Ionicons name={icon} size={16} color={t.primary} />
@@ -457,7 +458,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
         contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 40 }}
       >
         <YStack gap="$1">
-          <Paragraph style={{ fontFamily: FONT_BOLD }} fontSize={11} letterSpacing={2} color={t.subtle} textTransform="uppercase">
+          <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">
             Training Plan
           </Paragraph>
           <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 28, color: t.text }}>{editingPlan ? 'Edit Your Plan' : creatingPlan && planRange ? 'New Race Plan' : 'Set Up Your Race'}</Text>
@@ -465,12 +466,12 @@ export default function TrainingCalendarScreen({ navigation, route }) {
 
         <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$5" gap="$4" style={t.cardShadow}>
           <YStack gap="$2">
-            <Paragraph style={{ fontFamily: FONT_SEMIBOLD }} fontSize={11} letterSpacing={0.6} color={t.subtle} textTransform="uppercase">Race name</Paragraph>
+            <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">Race name</Paragraph>
             <Input value={raceNameInput} onChangeText={setRaceNameInput} placeholder="e.g. Ironman 70.3 Oceanside" placeholderTextColor={t.subtle} borderColor={t.border} borderRadius={12} backgroundColor={t.surfaceRaised} color={t.text} style={{ fontFamily: FONT_REGULAR }} />
           </YStack>
 
           <YStack gap="$2">
-            <Paragraph style={{ fontFamily: FONT_SEMIBOLD }} fontSize={11} letterSpacing={0.6} color={t.subtle} textTransform="uppercase">Race date</Paragraph>
+            <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">Race date</Paragraph>
             <RaceDatePicker value={raceDateInput} onChange={setRaceDateInput} today={today} calendarTheme={calendarTheme} />
           </YStack>
 
@@ -517,7 +518,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
           )}
 
           <YStack gap="$2">
-            <Paragraph style={{ fontFamily: FONT_SEMIBOLD }} fontSize={11} letterSpacing={0.6} color={t.subtle} textTransform="uppercase">Training weeks</Paragraph>
+            <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">Training weeks</Paragraph>
             {(librarySelection || importedPlan) && choosingPlan ? (
               // A library or imported plan has a fixed length
               <Text style={{ fontFamily: FONT_REGULAR, fontSize: 15, color: t.text, paddingVertical: 4 }}>
@@ -548,7 +549,7 @@ export default function TrainingCalendarScreen({ navigation, route }) {
       contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 40 }}
     >
       <YStack gap="$0.5">
-        <Paragraph style={{ fontFamily: FONT_BOLD }} fontSize={11} letterSpacing={2} color={t.subtle} textTransform="uppercase">
+        <Paragraph style={{ fontFamily: FONT_MONO }} fontSize={11} letterSpacing={0.8} color={t.subtle} textTransform="uppercase">
           Training Plan
         </Paragraph>
         <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 24, color: t.text }}>
@@ -557,41 +558,37 @@ export default function TrainingCalendarScreen({ navigation, route }) {
       </YStack>
 
       <Card backgroundColor={t.surface} borderColor={t.border} borderWidth={1} borderRadius={t.radius.card} p="$4" gap="$1" style={t.cardShadow}>
-        <YStack>
-          <Paragraph style={{ fontFamily: FONT_REGULAR }} color={t.subtle} fontSize={13}>{planRange.weeks}-week plan</Paragraph>
-          <Paragraph style={{ fontFamily: FONT_REGULAR }} color={t.subtle} fontSize={13}>Start: {formatOrdinalDate(planRange.start)}</Paragraph>
-          <Paragraph style={{ fontFamily: FONT_REGULAR }} color={t.subtle} fontSize={13}>Race Day: {formatOrdinalDate(planRange.raceDate)}</Paragraph>
-        </YStack>
-        <Text style={{ fontFamily: FONT_EXTRABOLD, fontSize: 20, color: daysToRace < 0 ? t.status.done : t.primary }}>
-          {daysToRace > 0
-            ? `${daysToRace} day${daysToRace === 1 ? '' : 's'} to race day`
-            : daysToRace === 0
-            ? 'Race day is today'
-            : 'Race complete'}
-        </Text>
+        <Readouts
+          fields={[
+            { label: 'Start', value: formatShortDate(planRange.start) },
+            { label: 'Race day', value: formatShortDate(planRange.raceDate) },
+            {
+              label: 'Race in',
+              value: daysToRace > 0 ? `${daysToRace}d` : daysToRace === 0 ? 'Today' : 'Done',
+              accent: true,
+            },
+          ]}
+        />
         <YStack mt="$2">
           <PlanProgress showHeadline={false} />
         </YStack>
       </Card>
 
-      <XStack alignSelf="center" borderWidth={1} borderColor={t.border} borderRadius={t.radius.pill} p={3} backgroundColor={t.surface}>
-        {[['month', 'Month', 'calendar-outline'], ['list', 'Week by week', 'list-outline']].map(([key, label, icon]) => (
+      <XStack gap={1} backgroundColor={t.border} borderWidth={1} borderColor={t.border} borderRadius={t.radius.inner} overflow="hidden">
+        {[['month', 'Month'], ['list', 'Week by week']].map(([key, label]) => (
           <Pressable
             key={key}
             onPress={() => setView(key)}
             accessibilityRole="tab"
             accessibilityState={{ selected: view === key }}
             style={{
-              flexDirection: 'row',
+              flex: 1,
+              height: 40,
               alignItems: 'center',
-              gap: 6,
-              paddingVertical: 7,
-              paddingHorizontal: 14,
-              borderRadius: t.radius.pill,
-              backgroundColor: view === key ? t.primary : 'transparent',
+              justifyContent: 'center',
+              backgroundColor: view === key ? t.primary : t.surfaceRaised,
             }}
           >
-            <Ionicons name={icon} size={14} color={view === key ? t.onAccent : t.subtle} />
             <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 12.5, color: view === key ? t.onAccent : t.text }}>{label}</Text>
           </Pressable>
         ))}
@@ -664,7 +661,7 @@ function LegendDot({ color, label, ring }) {
       <YStack
         width={ring ? 10 : 8}
         height={ring ? 10 : 8}
-        borderRadius={5}
+        borderRadius={2}
         alignSelf="center"
         {...(ring ? { borderWidth: 2, borderColor: color } : { backgroundColor: color })}
       />

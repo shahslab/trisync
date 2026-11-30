@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useTheme } from '../theme/ThemeContext'
 import { useTraining } from './TrainingContext'
 import { estimateHours, sportOf } from './distanceEstimate'
-import { TYPE_ICONS, planWeekOf, subtractDays, isTraining, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD } from './trainingUtils'
+import { TYPE_ICONS, planWeekOf, subtractDays, isTraining, FONT_REGULAR, FONT_SEMIBOLD, FONT_BOLD, FONT_MONO } from './trainingUtils'
 
 const SPORTS = ['Swim', 'Bike', 'Run', 'Strength']
 
@@ -44,7 +44,7 @@ export function WeeklyVolume() {
   return (
     <YStack gap="$2.5">
       <XStack justifyContent="space-between" alignItems="baseline">
-        <Text style={{ fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 1.5, color: t.subtle, textTransform: 'uppercase' }}>Hours this week</Text>
+        <Text style={{ fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }}>Hours this week</Text>
         <Text style={{ fontFamily: FONT_SEMIBOLD, fontSize: 12.5, color: t.subtle }}>
           <Text style={{ color: t.text }}>{formatHours(total.trained)}</Text> of {formatHours(total.planned)}
         </Text>
@@ -89,7 +89,7 @@ export function PlanVolumeChart({ onSelectWeek, asCard }) {
 
   const chart = (
     <YStack gap="$1.5">
-      <Text style={{ fontFamily: FONT_BOLD, fontSize: 11, letterSpacing: 1.5, color: t.subtle, textTransform: 'uppercase' }}>Hours by week</Text>
+      <Text style={{ fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 0.8, color: t.subtle, textTransform: 'uppercase' }}>Hours by week</Text>
       <XStack height={CHART_HEIGHT} alignItems="flex-end" gap={3}>
         {weeks.map((w) => {
           const isCurrent = w.week === currentWeek
